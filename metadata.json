@@ -1,0 +1,6 @@
+{
+  "name": "Goo Basreng UI",
+  "description": "Implementasi antarmuka aplikasi pemesanan Goo Basreng berbasis PHP dan CSS dengan pratinjau interaktif sesuai desain Figma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,452 @@
+/* ==========================================================================
+   Goo Basreng — Pure CSS3 Design System (Figma Implementation)
+   File: styles.css
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --gb-orange: #FF7622;
+  --gb-orange-hover: #EA6412;
+  --gb-orange-soft: #FFE5D3;
+  --gb-amber: #F8B968;
+  --gb-yellow-pill: #FFD27C;
+  --gb-navy: #121223;
+  --gb-navy-soft: #252538;
+  --gb-ink: #181C2E;
+  --gb-muted: #646982;
+  --gb-subtle: #A0A5BA;
+  --gb-surface: #FFFFFF;
+  --gb-surface-soft: #F0F5FA;
+  --gb-surface-gray: #F6F6F6;
+  --gb-border: #ECEEF2;
+  --gb-emerald: #059C6A;
+  --gb-red: #E04444;
+
+  --gb-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --gb-font-serif: 'Lora', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--gb-font-sans);
+  background-color: #EEF1F6;
+  color: var(--gb-ink);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background-color: var(--gb-surface);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(18, 18, 35, 0.12);
+}
+
+.app-shell--dark {
+  background-color: var(--gb-navy);
+  color: #FFFFFF;
+}
+
+/* Header & Navigation */
+.gb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 12px;
+  gap: 12px;
+}
+
+.gb-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gb-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: #ECF0F4;
+  color: var(--gb-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.gb-icon-circle--dark {
+  background-color: var(--gb-navy-soft);
+  color: #FFFFFF;
+}
+
+.gb-deliver-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gb-orange);
+  text-transform: uppercase;
+}
+
+.gb-deliver-place {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gb-muted);
+}
+
+.gb-cart-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--gb-navy);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-decoration: none;
+}
+
+.gb-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--gb-orange);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Greeting & Search */
+.gb-greeting {
+  padding: 4px 20px 14px;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.gb-search-form {
+  margin: 0 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--gb-surface-gray);
+  border-radius: 14px;
+  padding: 0 14px;
+  height: 52px;
+}
+
+.gb-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--gb-font-sans);
+  font-size: 14px;
+  color: var(--gb-ink);
+  outline: none;
+}
+
+/* Section Headers */
+.gb-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 10px;
+}
+
+.gb-section-title {
+  font-family: var(--gb-font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.gb-see-all {
+  font-size: 13px;
+  font-weight: 600;
+  color: #32343E;
+  text-decoration: none;
+}
+
+/* Category Pills */
+.gb-cat-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 20px 18px;
+}
+
+.gb-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 8px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--gb-border);
+  background-color: #FFFFFF;
+  color: var(--gb-ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gb-cat-pill--active {
+  background-color: var(--gb-yellow-pill);
+  border-color: var(--gb-yellow-pill);
+}
+
+.gb-cat-thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Product Grid & Cards */
+.gb-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 0 20px 28px;
+}
+
+.gb-product-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EAEDF2;
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gb-product-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.gb-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gb-product-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gb-ink);
+  text-decoration: none;
+  margin: 0;
+}
+
+.gb-product-sub {
+  font-size: 11px;
+  color: var(--gb-muted);
+  margin: 2px 0 8px;
+}
+
+.gb-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.gb-product-price {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.gb-add-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background-color: var(--gb-orange);
+  color: #FFFFFF;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Buttons & Form Inputs */
+.gb-btn-primary {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  border: none;
+  background-color: var(--gb-orange);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.gb-btn-outline {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gb-orange);
+  background: transparent;
+  color: var(--gb-orange);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Auth Layout */
+.gb-auth-header {
+  background-color: var(--gb-navy);
+  color: #FFFFFF;
+  padding: 28px 24px 40px;
+  text-align: center;
+}
+
+.gb-auth-sheet {
+  flex: 1;
+  background-color: #FFFFFF;
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  margin-top: -20px;
+  padding: 28px 24px;
+}
+
+.gb-field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.gb-field-input {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  background-color: var(--gb-surface-soft);
+  border: 1px solid transparent;
+  padding: 0 16px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* Detail & Bottom Sheet */
+.gb-detail-showcase {
+  background-color: var(--gb-amber);
+  border-radius: 24px;
+  margin: 4px 20px 18px;
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gb-bottom-sheet {
+  background-color: var(--gb-surface-soft);
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  padding: 16px 22px 26px;
+  margin-top: auto;
+}
+
+.gb-size-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--gb-surface-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gb-size-btn--active {
+  background-color: var(--gb-orange);
+  color: #FFFFFF;
+}
+
+/* Cart & Orders */
+.gb-cart-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 20px;
+  align-items: center;
+}
+
+.gb-cart-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 18px;
+  background-color: #252538;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.gb-orders-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid var(--gb-border);
+  padding: 0 20px;
+}
+
+.gb-orders-tab {
+  text-align: center;
+  padding: 12px 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gb-subtle);
+  text-decoration: none;
+  border-bottom: 2.5px solid transparent;
+}
+
+.gb-orders-tab--active {
+  color: var(--gb-orange);
+  border-bottom-color: var(--gb-orange);
+}
+
+.gb-order-card {
+  margin: 14px 20px;
+  padding: 14px;
+  border: 1px solid var(--gb-border);
+  border-radius: 18px;
+  background-color: #FFFFFF;
+}
